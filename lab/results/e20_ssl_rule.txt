@@ -1,0 +1,46 @@
+E20 semi-supervised / unsupervised adaptation with UNLABELLED competition rows. Written 2026-12-05, BEFORE any E20 result exists.
+Approved by the user 2026-12-05 ("Proceed with the independent, leakage-safe experiment using unlabeled competition data").
+
+Question: can the unlabelled competition rows themselves (features only) make the vote model better on competition-like data?
+E18 showed that reweighting/subsetting the LABELLED rows does not. E20 asks whether adding the target-domain rows to
+training (via pseudo-labels) or using them to remove shift-driving features helps instead.
+
+Independence design (unchanged from E18, results/e18_dat_rule.txt):
+- Only the C_w half of the competition rows (results/e18_domain.npz 'half' == True, seed 2026) is ever used by any E20 arm.
+- Evaluation lenses D_e (LightGBM) and D_e2 (logistic regression) were built from the disjoint C_e half before E20 existed.
+- Evaluation rows are the held-out grouped fold of train+val; they are never pseudo-labelled and never enter adaptation.
+- No competition label is used, sought or reconstructed. Pseudo-labels are the fold model's own predictions on C_w
+  features; they are never written out, never compared with anything, and never submitted.
+
+Common recipe: v1 (258 features, comboA LightGBM, grouped 15% early stopping then refit best/0.85, TTA over A/B swap),
+grouped 5-fold CV (StratifiedGroupKFold seed 42), model seeds as Stage 1, 2 seeds (0, 1).
+Per fold the teacher is the A0 model (must reproduce results/oof_e18_A0_seed{s}.npz exactly; the script asserts it).
+Teacher decision weights for pseudo-labelling: class weights tuned (tune_class_weights) on the teacher's early-stopping
+model's TTA predictions on its own 15% held-out groups (rows that model never trained on).
+In student arms, early stopping uses labelled rows only (pseudo rows are added to the training part only).
+
+Arms (pre-registered; nothing else will be tried in E20):
+- B0 = A0 reference (teacher; uniform, labelled rows only).
+- B1 hard self-training: teacher TTA probabilities on C_w -> decision-weighted argmax label; keep the 50% of C_w with the
+  highest decision-weighted confidence (max of normalised P*w); each kept row weight 0.5 (labelled rows weight 1).
+  One round, student trained from scratch.
+- B2 soft self-training with sharpening: every C_w row replicated 4 times (one per class) with weight 0.5 * q_k,
+  q proportional to (P*w)^2 (temperature 0.5 on the decision-weighted teacher distribution). One round.
+- B3 shift-driver pruning (unsupervised, no pseudo-labels): per fold, an adversarial LightGBM (D_w config: seed 11,
+  31 leaves, colsample 0.8, 300 trees, lr 0.05) separates the fold's training rows from C_w; the 15 features with the
+  highest gain importance are removed; the vote model is retrained on labelled rows only.
+
+Decision layer and endpoints: identical to E18 (e18_report.py), arms compared with A0/B0:
+- PRIMARY: macro-F1 on the 20% most competition-like held-out rows by D_e, paired prompt-group bootstrap (B=500), 95% CI.
+- Secondary: D_e2 top 20%; D_e-weighted F1; overall F1; log loss and A-vs-B AUC on D_e top 20%; overall log loss;
+  macro-F1 by D_e decile; per-class F1 for tie and both_bad on the D_e top 20%.
+Claim rule: an arm "helps under competition-like conditions" only if the PRIMARY CI excludes 0 AND D_e2 agrees in sign
+AND overall macro-F1 is not significantly worse. Three arms vs one reference: a lone borderline CI is reported as such.
+Mechanism diagnostic (descriptive, pre-declared): pseudo-label class mix on C_w, and the precision of the teacher's
+confident (top-50%) decision-weighted predictions on HELD-OUT labelled rows inside the D_e top 20% (how noisy the
+pseudo-labels plausibly are in the target region).
+Compliance note: using unlabelled competition FEATURES for training is transductive learning. The notebook rules forbid
+finding or reconstructing competition labels and using the leaderboard as validation; they do not mention unlabelled
+test features. E20 is research only. Nothing from E20 enters the official pipeline or a submission unless (a) the claim
+rule is met and (b) the user/instructor confirms transductive use of test features is allowed.
+The notebook test split and the leaderboard are not used.

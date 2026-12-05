@@ -1,0 +1,17 @@
+E19 "appropriateness" features - written 2026-12-05T10:11Z, BEFORE any E19 result exists.
+Hypothesis (from E17): in competition-like battles "longer / more formatted wins" stops working because voters reward the
+answer whose length and formatting SUIT the prompt. The table has no notion of what a prompt calls for.
+Method: for each of 6 response properties T (log1p of: ds_tokens, word_count, ds_bold, list_item_count,
+ds_header_h2 + ds_header_h3, paragraph_count), a LightGBM regressor learns E[T | prompt_* and cat_* columns] from
+training responses (both sides pooled). New features per T, with dev_s = T_s - E[T]:
+  antisymmetric: |dev_A| - |dev_B|, and sign-aware over/under terms max(dev_A,0)-max(dev_B,0)
+  symmetric: |dev_A| + |dev_B|, min(dev_A, dev_B), max(dev_A, dev_B)
+(dev_A - dev_B equals the existing d_* column, so it is not added.) The antisymmetric terms are negated by the A/B swap.
+Leakage control: inside each outer fold the regressors are trained only on the training folds; training rows get
+inner 5-fold cross-fitted expectations, held-out rows get predictions from a regressor that never saw their fold.
+No vote label is used to build the features.
+Evaluation: same grouped 5-fold CV over train+val, seeds 0 and 1, recipe and decision layer as E18 arm A0, paired with
+A0 (oof_e18_A0_seed*). Endpoints: overall nested macro-F1, log loss, A-vs-B AUC; the same on the 20% most
+competition-like rows by the E18 evaluation lens D_e (reporting only; D_w is not involved).
+Claim rule: improvement only if the paired 95% CI of overall nested macro-F1 OR log loss excludes 0 in the favourable
+direction with no significant loss in the other; the D_e subset is reported, not used to decide.

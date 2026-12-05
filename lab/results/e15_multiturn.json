@@ -1,0 +1,95 @@
+{
+ "train_val": {
+  "n": 78640,
+  "user_ratio_q10_50_90": [
+   0.74,
+   1.0,
+   1.83
+  ],
+  "asst_a_ratio_q10_50_90": [
+   0.76,
+   1.04,
+   1.72
+  ],
+  "spearman_user_vs_asstA": 0.699,
+  "spearman_asstA_vs_asstB": 0.849,
+  "median_prompt_tokens": 23.0,
+  "median_a_tokens": 574.0,
+  "median_ds_a_tokens": 633.0
+ },
+ "competition": {
+  "n": 26132,
+  "user_ratio_q10_50_90": [
+   1.5,
+   3.65,
+   18.36
+  ],
+  "asst_a_ratio_q10_50_90": [
+   0.79,
+   1.16,
+   2.45
+  ],
+  "spearman_user_vs_asstA": 0.376,
+  "spearman_asstA_vs_asstB": 0.903,
+  "median_prompt_tokens": 20.0,
+  "median_a_tokens": 720.0,
+  "median_ds_a_tokens": 911.0,
+  "share_user_ratio_above_train_p99": 0.451,
+  "share_asstA_ratio_above_train_p99": 0.053,
+  "share_both_asst_above_train_p99": 0.04,
+  "by_user_ratio_bucket": [
+   {
+    "bucket": "<1.5",
+    "n": "2715",
+    "median_asstA_ratio": "0.903",
+    "median_asstB_ratio": "0.905",
+    "median_prompt_tokens": "34.0",
+    "v2_mean_p_tie": "0.163",
+    "v2_mean_p_bothbad": "0.111"
+   },
+   {
+    "bucket": "1.5-3",
+    "n": "7893",
+    "median_asstA_ratio": "1.056",
+    "median_asstB_ratio": "1.051",
+    "median_prompt_tokens": "24.0",
+    "v2_mean_p_tie": "0.162",
+    "v2_mean_p_bothbad": "0.114"
+   },
+   {
+    "bucket": "3-6",
+    "n": "7262",
+    "median_asstA_ratio": "1.272",
+    "median_asstB_ratio": "1.279",
+    "median_prompt_tokens": "19.0",
+    "v2_mean_p_tie": "0.161",
+    "v2_mean_p_bothbad": "0.118"
+   },
+   {
+    "bucket": "6-12",
+    "n": "4194",
+    "median_asstA_ratio": "1.417",
+    "median_asstB_ratio": "1.407",
+    "median_prompt_tokens": "16.0",
+    "v2_mean_p_tie": "0.16",
+    "v2_mean_p_bothbad": "0.119"
+   },
+   {
+    "bucket": ">12",
+    "n": "4068",
+    "median_asstA_ratio": "1.45",
+    "median_asstB_ratio": "1.448",
+    "median_prompt_tokens": "12.0",
+    "v2_mean_p_tie": "0.15",
+    "v2_mean_p_bothbad": "0.121"
+   }
+  ],
+  "cat_flag_mean_shift_top5": {
+   "cat_complexity": 0.155,
+   "cat_if": 0.132,
+   "cat_creativity": 0.13,
+   "cat_problem_solving": 0.127,
+   "cat_specificity": 0.085
+  }
+ }
+}

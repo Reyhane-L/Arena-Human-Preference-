@@ -1,0 +1,4 @@
+{"allow_errors": true,
+ "cells": [[30,"full"],[33,"full"],[84,"defs",["booster"]],[105,"defs",["WEIGHT_GRID","apply_weights","tune_class_weights"]],
+           [196,"file:cell196_impl.py"],[197,"full"],[199,"full"],[201,"full"],
+           [203,"file:cellB_ideas1.py"],[203,"file:cellB_ideas2.py"]]}

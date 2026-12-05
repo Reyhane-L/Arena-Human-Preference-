@@ -1,0 +1,8 @@
+Written 2026-12-02T12:24Z, before any C1 OOF result was inspected (C1 arms still training).
+C1 rule: drop a feature block (on top of the adopted pipeline) only if ALL hold, using train-only grouped CV, 2 seeds, paired vs base:
+  (a) in-distribution cost small: Δ log loss point <= +0.0010 AND its 95% CI upper bound <= +0.0020;
+  (b) no significant loss on the minority classes: neither Δ tie AP nor Δ both_bad AP has CI upper bound < 0;
+  (c) the block matters for the shift: adversarial AUC (train vs competition) falls by >= 0.02 when the block is removed.
+If several blocks qualify, drop the union only if the union arm also satisfies (a)-(c).
+Leaderboard benefit cannot be measured (no labels); a C1 drop is therefore a robustness choice, reported as such, not as an improvement.
+A1 decision (also fixed now): adopt A1_count (passes the pre-registered bar; A1_full not significantly better -> parsimony).

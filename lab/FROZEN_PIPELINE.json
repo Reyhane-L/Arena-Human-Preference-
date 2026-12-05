@@ -1,0 +1,551 @@
+{
+ "status": "FROZEN 2026-12-01. Retrained (lab 2026-12-01; Colab 2026-12-02). Notebook test split evaluated once via final_report (cell 173) on 2026-12-02. Leaderboard not used.",
+ "approvals": {
+  "retrain_on_train_plus_val": "2026-11-30",
+  "no_prior_shift_or_class_proportion_estimation": "2026-11-30",
+  "no_covariate_shift_reweighting": "2026-11-30",
+  "stage1_cv": "2026-11-30",
+  "stage2_freeze": "2026-12-01",
+  "weights_and_tree_count_procedure": "2026-12-01"
+ },
+ "data": {
+  "slim_parquet_md5": "540895ab06d4df82973bbab8e8a61de1",
+  "test_features_csv_md5": "a7fbc28ed3ab9902c7e0cdb1db02f8c9",
+  "split": "70/15/15 grouped by md5(lowercased whitespace-normalised prompt), SEED=42",
+  "n_train_val_rows": 78640,
+  "n_train": 64802,
+  "n_val": 13838,
+  "class_counts_train_val": [
+   28422,
+   29086,
+   11961,
+   9171
+  ],
+  "train_val_matrix_md5_258cols": "4277841fd345bc95378f463b717ab0b9",
+  "train_then_val_matrix_md5_258cols": "b890fc37918c4b3ae4047fef5a45b24f",
+  "hash_note": "train_val_matrix_md5 = original row order (interleaved); train_then_val = order used by final_pipeline.fit_final (train rows then val rows). Same rows."
+ },
+ "features": {
+  "n_notebook_columns": 261,
+  "dropped": [
+   "user_tokens",
+   "assistant_tokens_total",
+   "assistant_token_ratio"
+  ],
+  "n_used": 258,
+  "columns": [
+   "d_ds_bold",
+   "d_ds_list_ordered",
+   "d_ds_list_unordered",
+   "d_ds_header_h1",
+   "d_ds_header_h2",
+   "d_ds_header_h3",
+   "d_ds_header_h4",
+   "d_ds_header_h5",
+   "d_ds_header_h6",
+   "d_ds_tokens",
+   "d_is_multilingual",
+   "d_code_delimiters",
+   "d_punctuation_count",
+   "d_has_latex",
+   "d_has_emoji",
+   "d_emoji_count",
+   "d_token_count",
+   "d_repetition_density",
+   "d_is_code_block",
+   "d_is_natural_text",
+   "d_sentence_count",
+   "d_has_table",
+   "d_table_count",
+   "d_has_list",
+   "d_list_item_count",
+   "d_has_json",
+   "d_paragraph_count",
+   "d_paragraph_length_mean",
+   "d_paragraph_length_std",
+   "d_long_sentence_count",
+   "d_short_sentence_count",
+   "d_sentence_length_std",
+   "d_sentence_per_paragraph_std",
+   "d_has_question_at_end",
+   "d_has_conclusion",
+   "d_has_next_steps",
+   "d_has_interaction_prompt",
+   "d_interaction_score",
+   "d_is_detailed",
+   "d_has_step_by_step",
+   "d_word_count",
+   "d_avg_words_per_sentence",
+   "d_has_refusal",
+   "d_is_near_empty",
+   "d_is_truncated",
+   "d_lang_match_prompt",
+   "sum_ds_bold",
+   "min_ds_bold",
+   "max_ds_bold",
+   "sum_ds_list_ordered",
+   "min_ds_list_ordered",
+   "max_ds_list_ordered",
+   "sum_ds_list_unordered",
+   "min_ds_list_unordered",
+   "max_ds_list_unordered",
+   "sum_ds_header_h1",
+   "min_ds_header_h1",
+   "max_ds_header_h1",
+   "sum_ds_header_h2",
+   "min_ds_header_h2",
+   "max_ds_header_h2",
+   "sum_ds_header_h3",
+   "min_ds_header_h3",
+   "max_ds_header_h3",
+   "sum_ds_header_h4",
+   "min_ds_header_h4",
+   "max_ds_header_h4",
+   "sum_ds_header_h5",
+   "min_ds_header_h5",
+   "max_ds_header_h5",
+   "sum_ds_header_h6",
+   "min_ds_header_h6",
+   "max_ds_header_h6",
+   "sum_ds_tokens",
+   "min_ds_tokens",
+   "max_ds_tokens",
+   "sum_is_multilingual",
+   "min_is_multilingual",
+   "max_is_multilingual",
+   "sum_code_delimiters",
+   "min_code_delimiters",
+   "max_code_delimiters",
+   "sum_punctuation_count",
+   "min_punctuation_count",
+   "max_punctuation_count",
+   "sum_has_latex",
+   "min_has_latex",
+   "max_has_latex",
+   "sum_has_emoji",
+   "min_has_emoji",
+   "max_has_emoji",
+   "sum_emoji_count",
+   "min_emoji_count",
+   "max_emoji_count",
+   "sum_token_count",
+   "min_token_count",
+   "max_token_count",
+   "sum_repetition_density",
+   "min_repetition_density",
+   "max_repetition_density",
+   "sum_is_code_block",
+   "min_is_code_block",
+   "max_is_code_block",
+   "sum_is_natural_text",
+   "min_is_natural_text",
+   "max_is_natural_text",
+   "sum_sentence_count",
+   "min_sentence_count",
+   "max_sentence_count",
+   "sum_has_table",
+   "min_has_table",
+   "max_has_table",
+   "sum_table_count",
+   "min_table_count",
+   "max_table_count",
+   "sum_has_list",
+   "min_has_list",
+   "max_has_list",
+   "sum_list_item_count",
+   "min_list_item_count",
+   "max_list_item_count",
+   "sum_has_json",
+   "min_has_json",
+   "max_has_json",
+   "sum_paragraph_count",
+   "min_paragraph_count",
+   "max_paragraph_count",
+   "sum_paragraph_length_mean",
+   "min_paragraph_length_mean",
+   "max_paragraph_length_mean",
+   "sum_paragraph_length_std",
+   "min_paragraph_length_std",
+   "max_paragraph_length_std",
+   "sum_long_sentence_count",
+   "min_long_sentence_count",
+   "max_long_sentence_count",
+   "sum_short_sentence_count",
+   "min_short_sentence_count",
+   "max_short_sentence_count",
+   "sum_sentence_length_std",
+   "min_sentence_length_std",
+   "max_sentence_length_std",
+   "sum_sentence_per_paragraph_std",
+   "min_sentence_per_paragraph_std",
+   "max_sentence_per_paragraph_std",
+   "sum_has_question_at_end",
+   "min_has_question_at_end",
+   "max_has_question_at_end",
+   "sum_has_conclusion",
+   "min_has_conclusion",
+   "max_has_conclusion",
+   "sum_has_next_steps",
+   "min_has_next_steps",
+   "max_has_next_steps",
+   "sum_has_interaction_prompt",
+   "min_has_interaction_prompt",
+   "max_has_interaction_prompt",
+   "sum_interaction_score",
+   "min_interaction_score",
+   "max_interaction_score",
+   "sum_is_detailed",
+   "min_is_detailed",
+   "max_is_detailed",
+   "sum_has_step_by_step",
+   "min_has_step_by_step",
+   "max_has_step_by_step",
+   "sum_word_count",
+   "min_word_count",
+   "max_word_count",
+   "sum_avg_words_per_sentence",
+   "min_avg_words_per_sentence",
+   "max_avg_words_per_sentence",
+   "sum_has_refusal",
+   "min_has_refusal",
+   "max_has_refusal",
+   "sum_is_near_empty",
+   "min_is_near_empty",
+   "max_is_near_empty",
+   "sum_is_truncated",
+   "min_is_truncated",
+   "max_is_truncated",
+   "sum_lang_match_prompt",
+   "ab_same_language",
+   "ab_same_script",
+   "bold_total",
+   "emphasis_intensity",
+   "total_headers",
+   "header_depth_score",
+   "total_list_items",
+   "ordered_ratio",
+   "unordered_ratio",
+   "cat_complexity",
+   "cat_creativity",
+   "cat_domain_knowledge",
+   "cat_problem_solving",
+   "cat_real_world",
+   "cat_specificity",
+   "cat_technical_accuracy",
+   "cat_creative_writing",
+   "cat_math",
+   "cat_if",
+   "cat_if_score",
+   "prompt_is_multilingual",
+   "prompt_code_delimiters",
+   "prompt_punctuation_count",
+   "prompt_has_latex",
+   "prompt_has_emoji",
+   "prompt_emoji_count",
+   "prompt_token_count",
+   "prompt_repetition_density",
+   "prompt_is_code_block",
+   "prompt_is_natural_text",
+   "prompt_sentence_count",
+   "prompt_has_table",
+   "prompt_table_count",
+   "prompt_has_list",
+   "prompt_list_item_count",
+   "prompt_has_json",
+   "prompt_paragraph_count",
+   "prompt_paragraph_length_mean",
+   "prompt_paragraph_length_std",
+   "prompt_long_sentence_count",
+   "prompt_short_sentence_count",
+   "prompt_sentence_length_std",
+   "prompt_sentence_per_paragraph_std",
+   "prompt_has_question_at_end",
+   "prompt_has_conclusion",
+   "prompt_has_next_steps",
+   "prompt_has_interaction_prompt",
+   "prompt_interaction_score",
+   "prompt_is_detailed",
+   "prompt_has_step_by_step",
+   "prompt_word_count",
+   "prompt_avg_words_per_sentence",
+   "prompt_has_refusal",
+   "prompt_is_near_empty",
+   "prompt_is_truncated",
+   "prompt_requests_list",
+   "prompt_requests_table",
+   "prompt_requests_json",
+   "prompt_requests_code",
+   "prompt_requests_brief",
+   "prompt_requests_detailed",
+   "prompt_script=latin",
+   "prompt_script=cyrillic",
+   "prompt_script=cjk",
+   "prompt_script=arabic",
+   "prompt_script=other",
+   "prompt_lang=en",
+   "prompt_lang=pl",
+   "prompt_lang=ru",
+   "prompt_lang=zh",
+   "prompt_lang=de",
+   "prompt_lang=ja",
+   "prompt_lang=fr",
+   "prompt_lang=ko",
+   "prompt_lang=es",
+   "prompt_lang=pt"
+  ],
+  "reason_dropped": "E9/E9b: these 3 columns differ strongly between train and the competition file (adversarial AUC 0.988; user_tokens ~3.7x first-prompt tokens vs ~1.0x in training); dropping them cost nothing in-distribution. Documented shift finding, NOT corrected by reweighting."
+ },
+ "model": {
+  "family": "LightGBM multiclass (comboA)",
+  "params": {
+   "objective": "multiclass",
+   "n_estimators": 4000,
+   "learning_rate": 0.02,
+   "num_leaves": 31,
+   "subsample": 0.8,
+   "subsample_freq": 1,
+   "colsample_bytree": 0.8,
+   "n_jobs": 2,
+   "verbose": -1,
+   "extra_trees": true,
+   "min_child_samples": 300,
+   "reg_lambda": 10.0
+  },
+  "seeds": 5,
+  "final_model_random_states": [
+   42,
+   1042,
+   2042,
+   3042,
+   4042
+  ],
+  "swap_handling": "test-time augmentation over A/B order (features d_* negated, labels permuted [1,0,2,3]) -> exactly swap invariant",
+  "ensemble": "mean of 5 seeds' symmetrised probabilities"
+ },
+ "tree_count_procedure": {
+  "holdout": "GroupShuffleSplit(test_size=0.15, random_state=42) on prompt groups of train+val",
+  "early_stopping": "multi_logloss, patience 100, max 4000 trees",
+  "refit": "all train+val rows, n_estimators=round(best_iter/0.85)",
+  "per_seed": "repeated for each of the 5 seeds with its own random_state",
+  "validated_in_stage1_cv": {
+   "refit_trees_range": [
+    465,
+    753
+   ]
+  }
+ },
+ "decision_rule": {
+  "type": "multiply class probabilities by weights, argmax (identical to notebook apply_weights / make_submission)",
+  "weights": [
+   1.0,
+   0.9955047366910887,
+   2.0090311238977194,
+   2.4553495704394916
+  ],
+  "weights_rounded": [
+   1.0,
+   0.9955,
+   2.009,
+   2.4553
+  ],
+  "source": "coordinate search on 5-seed OOF of train+val (Stage 1); not re-tuned after the final fit",
+  "train_only_weights_for_reference": [
+   1.0,
+   0.9005,
+   1.8173,
+   2.221
+  ]
+ },
+ "expected_performance_from_stage1_oof": {
+  "nested_macro_f1": 0.3766186366135082,
+  "nested_macro_f1_ci": {
+   "point": 0.3766186366135082,
+   "lo": 0.3732636533432572,
+   "hi": 0.3798619006913719
+  },
+  "argmax_macro_f1": 0.29773440519216693,
+  "note": "OOF on train+val; the notebook test score is a single independent draw and should be expected within noise of this (bootstrap SD is about 0.002 on 78k rows, larger on the 15% test split)."
+ },
+ "notebook_interface": {
+  "entry": "final_pipeline.my_method(X_train,y_train,X_val,y_val,groups_train,groups_val=None) -> (proba_fn, weights)",
+  "needs_from_notebook": [
+   "swap_features",
+   "SWAP_PERM",
+   "g_val"
+  ],
+  "competition": "proba_fn(X_comp) with X_comp from notebook featurize(); same 261 columns, SHIFTED dropped inside"
+ },
+ "protocol_guards": [
+  "no test accessor in features.py",
+  "final_pipeline only receives train/val arrays",
+  "no weights re-tuning after the final fit",
+  "leaderboard not used for any choice"
+ ],
+ "notebook_run_2026-12-02": {
+  "source": "arena-preference-project_FINAL_executed.ipynb (cells 167-179 executed once, execution counts 69-75)",
+  "colab_trees_per_seed(es_best,refit)": [
+   [
+    557,
+    655
+   ],
+   [
+    649,
+    764
+   ],
+   [
+    694,
+    816
+   ],
+   [
+    926,
+    1089
+   ],
+   [
+    738,
+    868
+   ]
+  ],
+  "identical_to_lab": true,
+  "colab_fit_seconds": 1614.9,
+  "lab_fit_seconds": 479.4,
+  "test_split_final_report": {
+   "MY METHOD": {
+    "accuracy": 0.4273,
+    "macro_f1": 0.3747,
+    "macro_auc": 0.6546,
+    "recall_tie": 0.2973,
+    "pred_share_tie": 0.1802,
+    "recall_both_bad": 0.2459,
+    "pred_share_both_bad": 0.1379,
+    "invariance": 0.0,
+    "weights": [
+     1.0,
+     1.0,
+     2.01,
+     2.46
+    ]
+   },
+   "baselines": {
+    "majority": {
+     "macro_f1": 0.1344,
+     "macro_auc": 0.5
+    },
+    "logreg_argmax": {
+     "macro_f1": 0.2812,
+     "macro_auc": 0.6346
+    },
+    "boosting_swap_tta_argmax": {
+     "macro_f1": 0.3024,
+     "macro_auc": 0.6483
+    },
+    "boosting_swap_tta_val_weights": {
+     "macro_f1": 0.3691,
+     "macro_auc": 0.6483,
+     "recall_tie": 0.2295,
+     "recall_both_bad": 0.2683
+    },
+    "boosting_balanced": {
+     "macro_f1": 0.3615,
+     "macro_auc": 0.6406
+    }
+   }
+  },
+  "competition_submission_shares_colab": {
+   "model_a": 0.337,
+   "model_b": 0.329,
+   "tie": 0.198,
+   "both_bad": 0.137
+  },
+  "competition_submission_shares_lab": {
+   "model_a": 0.3365,
+   "model_b": 0.3288,
+   "tie": 0.198,
+   "both_bad": 0.1368
+  },
+  "row_level_parity": "VERIFIED 2026-12-02: Colab submission.csv vs lab submission_lab_parity.csv: 26,132/26,132 labels identical (0 differing rows), same row_id order, matches sample_submission ids",
+  "submission_csv_md5": "f2b80e8a169e362e64f565ce644efc46"
+ },
+ "v2_posthoc_2026-12-02": {
+  "status": "post-hoc candidate; NOT evaluated on the notebook test split (used once, for v1). v1 remains the method reported in final_report.",
+  "change": "v1 + one feature clu_n_other = log1p(# OTHER rows in the same file with identical prompt_* and cat_* columns (54 cols)); label-free, transductive",
+  "feature_files": "training rows: within the 5 grouped-CV fold files of train+val (StratifiedGroupKFold(5, shuffle, 42)); competition rows: within the competition file",
+  "weights": [
+   1.0,
+   0.9955047366910887,
+   2.0090311238977194,
+   2.4553495704394916
+  ],
+  "final_trees_per_seed": [
+   [
+    705,
+    829
+   ],
+   [
+    582,
+    685
+   ],
+   [
+    862,
+    1014
+   ],
+   [
+    668,
+    786
+   ],
+   [
+    745,
+    876
+   ]
+  ],
+  "evidence": {
+   "train_only_cv_2seeds": "results/e10_report.json (A1_count)",
+   "validation_confirmation": "results/e13_val_confirmation.json (declared third use)",
+   "trainval_cv_5seeds": "results/e12_v2_report.json"
+  },
+  "trainval_cv_nested_f1": {
+   "point": 0.38011443662298494,
+   "lo": 0.3764015476233489,
+   "hi": 0.3834302601618072
+  },
+  "delta_vs_v1": {
+   "log_loss": {
+    "point": -0.0018328453966045544,
+    "lo": -0.0023156999111190457,
+    "hi": -0.0013787232845750787,
+    "B": 500
+   },
+   "tie_AP": {
+    "point": 0.0010681061404755887,
+    "lo": 0.000566050830300259,
+    "hi": 0.001547316045742436,
+    "B": 500
+   },
+   "both_bad_AP": {
+    "point": 0.008077553026721834,
+    "lo": 0.005192066872663504,
+    "hi": 0.011156578232325808,
+    "B": 500
+   },
+   "macro_AUC": {
+    "point": 0.0022818444558176942,
+    "lo": 0.0016738576668626243,
+    "hi": 0.00297150933464321,
+    "B": 500
+   },
+   "nowinner_AUC": {
+    "point": 0.001729183575818638,
+    "lo": 0.0008335473107572267,
+    "hi": 0.002631110800231187,
+    "B": 500
+   },
+   "nested_f1": {
+    "point": 0.003495800009476746,
+    "lo": 0.0016844363604915757,
+    "hi": 0.005355527642463602,
+    "B": 500
+   }
+  },
+  "submission_v2_md5": "e0ba477e5a1519536371017d1f3d8dd1",
+  "competition_rows_changed_vs_v1": 1320
+ }
+}
