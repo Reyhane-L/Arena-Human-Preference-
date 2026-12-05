@@ -1,0 +1,32 @@
+E24 heterogeneous ensemble and stacking on the v2 feature set. Written 2026-12-05, BEFORE any E24 result exists.
+Mandate: user asked (2026-12-05 21:47) for independent work to improve the model. Rules unchanged: table features only,
+no model names, grouped split, SEED 42, selection on train+val CV only, notebook test split never used, leaderboard never
+used for a decision, no competition labels sought or estimated.
+
+Assumption being challenged: "six model families tie or lose against the regularized GBDT, so model form does not matter".
+That was tested for single models and for one structured model in a blend (E5). It was never tested whether models with
+a DIFFERENT inductive bias on the SAME features make errors that are decorrelated enough to improve the ensemble.
+
+Base: v2 = v1 recipe + clu_n_other (259 features), 5-seed OOF results/oof_e12_v2_tv_seed{0-4}.npz (the current CV best,
+nested macro-F1 0.3801). Same grouped 5 folds (StratifiedGroupKFold seed 42) for every member; members trained per fold on
+the other four folds only; test-time A/B averaging for every member (exact swap invariance).
+Members (nothing else will be tried):
+- M_xgb: XGBoost hist, depth 6, eta 0.03, min_child_weight 20, subsample 0.8, colsample_bytree 0.6, lambda 10,
+  grouped 15% early stopping (100 rounds) then refit on 100% with best/0.85 rounds. 2 seeds.
+- M_mlp: MLP (PyTorch), inputs = the 259 features clipped at train-fold 0.5/99.5 percentiles and standardised,
+  2 x 256 ReLU, dropout 0.3, AdamW lr 1e-3 wd 1e-4, batch 512, swap augmentation (each training row also enters
+  swapped with permuted label), early stopping on a grouped 15% holdout by log loss (patience 5, max 60 epochs),
+  then predictions from the best epoch (no refit). 3 seeds.
+Combiners (each chosen NESTED: for outer fold k, parameters and class weights tuned on the other folds' OOF rows):
+- C1 log-linear blend of v2, M_xgb, M_mlp; weights on the simplex grid step 0.1, chosen by log loss.
+- C2 stacker: multinomial logistic regression (C=1) on log-probabilities of the three models plus 4 symmetric context
+  features (sum_ds_tokens, cat_if_score, clu_n_other, sum_word_count); swap-averaged.
+Endpoints (all held-out grouped CV over 78,640 train+val rows; paired prompt-group bootstrap B=500):
+- PRIMARY: nested macro-F1 of C1 minus v2.
+- Secondary: C2 minus v2; each member alone vs v2; log loss; macro-AUC; tie and both_bad F1 and AP; macro-F1 on the
+  20% most competition-like rows by the E18 lens D_e and D_e2 (results/e18_domain.npz); differences vs v1 as well.
+Claim rule: a combiner "improves" only if the primary-type CI excludes 0 AND it is not significantly worse on the D_e top
+20%. If C1 and C2 both qualify, the simpler (C1) is preferred unless C2 is better by a CI that excludes 0.
+Expectation (stated before running): small, +0.001 to +0.004 macro-F1, i.e. below public-leaderboard noise.
+If a combiner qualifies it becomes candidate v3 = (v2 + members, combiner). v1 and v2 stay unchanged and separately
+labelled; v3 is post-hoc (CV evidence only, never scored on the notebook test split). Submitting v3 is the user's decision.

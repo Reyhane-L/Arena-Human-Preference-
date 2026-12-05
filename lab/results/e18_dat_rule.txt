@@ -1,0 +1,32 @@
+E18 distribution-aware training (DAT) - written 2026-12-05T10:07Z, BEFORE any E18 result exists. Approved by the user 2026-12-05.
+Question: does training that emphasises competition-like rows improve performance on competition-like data, and under what conditions?
+
+Independence design (the competition-likeness used for TRAINING can never define the EVALUATION):
+- Competition rows (unlabelled) are split at random into two disjoint halves, C_w and C_e (seed 2026).
+- D_w: domain classifier (LightGBM, seed 11, 31 leaves, colsample 0.8) for TRAINING weights: train+val rows vs C_w only.
+- D_e: a separate domain classifier (LightGBM, seed 22, 63 leaves, colsample 0.5) for EVALUATION: train+val rows vs C_e only.
+- D_e2: a different model family for a robustness lens: logistic regression (standardised) vs C_e.
+- All domain scores are cross-fitted over the SAME grouped outer folds as the vote models: a row's score never comes
+  from a domain model that saw that row. Scores are symmetrised over the A/B swap, (p(x) + p(swap x)) / 2.
+- Domain classifiers use features only; no vote label of any kind is used to build weights or lenses.
+
+Vote models: v1 recipe (258 features, comboA LightGBM, grouped 15% early stopping then refit best/0.85), test-time A/B
+averaging, grouped 5-fold CV over train+val (StratifiedGroupKFold seed 42), model seeds as Stage 1, 2 seeds per arm.
+Arms (pre-registered, nothing else will be tried in this experiment):
+- A0 uniform (reference)
+- A1 tempered importance weights w = (p_w/(1-p_w))^0.5, clipped at the 99.5th percentile, mean 1
+- A2 full importance weights w = p_w/(1-p_w), clipped at the 99th percentile, mean 1
+- A3 domain subset: train only on the more competition-like half of the training rows (p_w >= median)
+- A4 domain-aware feature: logit(p_w) added as a feature, uniform weights
+Weighted arms use the same weights in early stopping (eval_sample_weight).
+Decision layer: identical for all arms: class weights tuned on the other folds' OOF predictions (nested, uniform).
+Secondary decision layer: weights tuned on the other folds' rows with p_w >= median (distribution-aware decision; uses D_w).
+
+Endpoints (all on held-out rows, all lenses from D_e / D_e2, never D_w):
+- PRIMARY: macro-F1 on the 20% most competition-like held-out rows according to D_e, difference vs A0, paired
+  prompt-group bootstrap (B=500), 95% CI.
+- Secondary: same subset by D_e2 (robustness of the lens); D_e importance-weighted macro-F1 over all rows (clipped);
+  overall macro-F1 (in-distribution cost); log loss and A-vs-B AUC on the D_e top 20%; macro-F1 by D_e decile.
+Claim rule: an arm "helps under competition-like conditions" only if the PRIMARY CI excludes 0 AND the D_e2 subset agrees
+in sign. Four arms are compared with A0, so a single borderline CI is reported as such, not as a finding.
+The notebook test split, validation-only choices and the leaderboard are not used.

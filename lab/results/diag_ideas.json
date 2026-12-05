@@ -1,0 +1,306 @@
+{
+ "prompt repeat count": [
+  {
+   "b": "1",
+   "n": "70498",
+   "tie_obs": "0.154",
+   "tie_pred": "0.152",
+   "both_bad_obs": "0.108",
+   "both_bad_pred": "0.115"
+  },
+  {
+   "b": "2",
+   "n": "3616",
+   "tie_obs": "0.14",
+   "tie_pred": "0.154",
+   "both_bad_obs": "0.187",
+   "both_bad_pred": "0.13"
+  },
+  {
+   "b": "3-4",
+   "n": "2565",
+   "tie_obs": "0.137",
+   "tie_pred": "0.158",
+   "both_bad_obs": "0.203",
+   "both_bad_pred": "0.132"
+  },
+  {
+   "b": "5-10",
+   "n": "1712",
+   "tie_obs": "0.146",
+   "tie_pred": "0.162",
+   "both_bad_obs": "0.176",
+   "both_bad_pred": "0.119"
+  },
+  {
+   "b": ">10",
+   "n": "249",
+   "tie_obs": "0.116",
+   "tie_pred": "0.145",
+   "both_bad_obs": "0.161",
+   "both_bad_pred": "0.117"
+  }
+ ],
+ "number of nonzero A-B differences": [
+  {
+   "b": "(-1, 0]",
+   "n": "131",
+   "tie_obs": "0.695",
+   "tie_pred": "0.503",
+   "both_bad_obs": "0.092",
+   "both_bad_pred": "0.092"
+  },
+  {
+   "b": "(0, 3]",
+   "n": "178",
+   "tie_obs": "0.376",
+   "tie_pred": "0.39",
+   "both_bad_obs": "0.135",
+   "both_bad_pred": "0.107"
+  },
+  {
+   "b": "(3, 8]",
+   "n": "792",
+   "tie_obs": "0.222",
+   "tie_pred": "0.252",
+   "both_bad_obs": "0.109",
+   "both_bad_pred": "0.117"
+  },
+  {
+   "b": "(8, 15]",
+   "n": "7690",
+   "tie_obs": "0.177",
+   "tie_pred": "0.17",
+   "both_bad_obs": "0.143",
+   "both_bad_pred": "0.143"
+  },
+  {
+   "b": "(15, 25]",
+   "n": "63875",
+   "tie_obs": "0.148",
+   "tie_pred": "0.149",
+   "both_bad_obs": "0.116",
+   "both_bad_pred": "0.115"
+  },
+  {
+   "b": "(25, 100]",
+   "n": "5974",
+   "tie_obs": "0.138",
+   "tie_pred": "0.137",
+   "both_bad_obs": "0.092",
+   "both_bad_pred": "0.095"
+  }
+ ],
+ "same_prompt": [
+  {
+   "class": "tie",
+   "share of OTHER battles same prompt with this label": "0-0",
+   "n": 6111,
+   "rate": 0.092,
+   "model_pred": 0.15
+  },
+  {
+   "class": "tie",
+   "share of OTHER battles same prompt with this label": "1e-09-0.5",
+   "n": 1248,
+   "rate": 0.189,
+   "model_pred": 0.168
+  },
+  {
+   "class": "tie",
+   "share of OTHER battles same prompt with this label": "0.5000001-1",
+   "n": 783,
+   "rate": 0.428,
+   "model_pred": 0.185
+  },
+  {
+   "class": "both_bad",
+   "share of OTHER battles same prompt with this label": "0-0",
+   "n": 5710,
+   "rate": 0.101,
+   "model_pred": 0.119
+  },
+  {
+   "class": "both_bad",
+   "share of OTHER battles same prompt with this label": "1e-09-0.5",
+   "n": 1227,
+   "rate": 0.258,
+   "model_pred": 0.143
+  },
+  {
+   "class": "both_bad",
+   "share of OTHER battles same prompt with this label": "0.5000001-1",
+   "n": 1205,
+   "rate": 0.533,
+   "model_pred": 0.154
+  }
+ ],
+ "prompt language": [
+  {
+   "b": "de",
+   "n": "2621",
+   "tie_obs": "0.171",
+   "tie_pred": "0.168",
+   "both_bad_obs": "0.105",
+   "both_bad_pred": "0.106"
+  },
+  {
+   "b": "en",
+   "n": "42742",
+   "tie_obs": "0.156",
+   "tie_pred": "0.156",
+   "both_bad_obs": "0.113",
+   "both_bad_pred": "0.113"
+  },
+  {
+   "b": "ja",
+   "n": "1684",
+   "tie_obs": "0.128",
+   "tie_pred": "0.128",
+   "both_bad_obs": "0.127",
+   "both_bad_pred": "0.127"
+  },
+  {
+   "b": "other",
+   "n": "11512",
+   "tie_obs": "0.148",
+   "tie_pred": "0.149",
+   "both_bad_obs": "0.108",
+   "both_bad_pred": "0.109"
+  },
+  {
+   "b": "pl",
+   "n": "8230",
+   "tie_obs": "0.132",
+   "tie_pred": "0.132",
+   "both_bad_obs": "0.114",
+   "both_bad_pred": "0.113"
+  },
+  {
+   "b": "ru",
+   "n": "6377",
+   "tie_obs": "0.184",
+   "tie_pred": "0.182",
+   "both_bad_obs": "0.136",
+   "both_bad_pred": "0.134"
+  },
+  {
+   "b": "zh",
+   "n": "5474",
+   "tie_obs": "0.121",
+   "tie_pred": "0.121",
+   "both_bad_obs": "0.146",
+   "both_bad_pred": "0.144"
+  }
+ ],
+ "cat_if_score": [
+  {
+   "b": "(-1, 0]",
+   "n": "17597",
+   "tie_obs": "0.148",
+   "tie_pred": "0.15",
+   "both_bad_obs": "0.098",
+   "both_bad_pred": "0.099"
+  },
+  {
+   "b": "(0, 1]",
+   "n": "22680",
+   "tie_obs": "0.158",
+   "tie_pred": "0.155",
+   "both_bad_obs": "0.107",
+   "both_bad_pred": "0.107"
+  },
+  {
+   "b": "(1, 2]",
+   "n": "12433",
+   "tie_obs": "0.154",
+   "tie_pred": "0.156",
+   "both_bad_obs": "0.112",
+   "both_bad_pred": "0.111"
+  },
+  {
+   "b": "(2, 3]",
+   "n": "14631",
+   "tie_obs": "0.159",
+   "tie_pred": "0.159",
+   "both_bad_obs": "0.13",
+   "both_bad_pred": "0.13"
+  },
+  {
+   "b": "(3, 10]",
+   "n": "11299",
+   "tie_obs": "0.135",
+   "tie_pred": "0.135",
+   "both_bad_obs": "0.152",
+   "both_bad_pred": "0.15"
+  }
+ ],
+ "number of refusing responses": [
+  {
+   "b": "0",
+   "n": "76014",
+   "tie_obs": "0.154",
+   "tie_pred": "0.154",
+   "both_bad_obs": "0.114",
+   "both_bad_pred": "0.113"
+  },
+  {
+   "b": "1",
+   "n": "2205",
+   "tie_obs": "0.091",
+   "tie_pred": "0.093",
+   "both_bad_obs": "0.185",
+   "both_bad_pred": "0.186"
+  },
+  {
+   "b": "2",
+   "n": "421",
+   "tie_obs": "0.105",
+   "tie_pred": "0.1",
+   "both_bad_obs": "0.314",
+   "both_bad_pred": "0.296"
+  }
+ ],
+ "min response tokens quintile": [
+  {
+   "b": "(-0.001, 146.0]",
+   "n": "15776",
+   "tie_obs": "0.152",
+   "tie_pred": "0.152",
+   "both_bad_obs": "0.139",
+   "both_bad_pred": "0.137"
+  },
+  {
+   "b": "(146.0, 298.0]",
+   "n": "15717",
+   "tie_obs": "0.134",
+   "tie_pred": "0.135",
+   "both_bad_obs": "0.123",
+   "both_bad_pred": "0.122"
+  },
+  {
+   "b": "(298.0, 496.0]",
+   "n": "15722",
+   "tie_obs": "0.146",
+   "tie_pred": "0.145",
+   "both_bad_obs": "0.108",
+   "both_bad_pred": "0.109"
+  },
+  {
+   "b": "(496.0, 847.0]",
+   "n": "15723",
+   "tie_obs": "0.163",
+   "tie_pred": "0.163",
+   "both_bad_obs": "0.109",
+   "both_bad_pred": "0.108"
+  },
+  {
+   "b": "(847.0, 21795.0]",
+   "n": "15702",
+   "tie_obs": "0.165",
+   "tie_pred": "0.165",
+   "both_bad_obs": "0.104",
+   "both_bad_pred": "0.105"
+  }
+ ]
+}
