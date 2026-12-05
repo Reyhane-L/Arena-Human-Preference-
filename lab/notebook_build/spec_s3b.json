@@ -1,4 +1,0 @@
-{"allow_errors": true,
- "cells": [[30,"full"],[33,"full"],[45,"defs",[]],[48,"defs",[]],[53,"defs",[]],[63,"full"],[78,"full"],[81,"full"],
-           [84,"defs",["booster","X_val_sw"]],[88,"full"],[92,"full"],[93,"full"],[95,"defs",["lgb_variant"]],
-           [99,"full"],[100,"full"],[101,"full"]]}

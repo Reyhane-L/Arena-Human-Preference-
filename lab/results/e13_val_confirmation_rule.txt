@@ -1,9 +1,0 @@
-Written 2026-12-02T13:24Z, BEFORE the validation run (declared THIRD use of validation; one variant only).
-Variant: v2 = frozen v1 recipe + clu_n_other (log1p number of OTHER rows in the same file with an identical prompt_*/cat_* fingerprint).
-Train on TRAIN only (5 seeds, random states 42,1000,2000,3000,4000 as FINAL_v2; fit_recipe = grouped 15% ES then refit best/0.85).
-clu_n_other: training rows computed within the 5 CV fold files of TRAIN (as in E10); validation rows computed within the validation file.
-Weights: v2 from its own TRAIN OOF (oof_e10_A1_count seeds 0+1); FINAL_v2 weights as before (oof_e2b_full_refit). Paired group bootstrap B=1000 vs FINAL_v2.
-Expectation from CV: both_bad AP +0.009, log loss -0.002, nested F1 +0.003. With 13.8k rows these are at or below the resolution of validation.
-CONFIRMED if: Δ both_bad AP point > 0 AND Δ log loss point < 0 AND neither CI is entirely on the wrong side.
-CONTRADICTED if: Δ both_bad AP CI entirely < 0, or Δ log loss CI entirely > 0. Otherwise INCONCLUSIVE.
-Adoption decision rests on the training-only CV (already passed); a CONTRADICTED result blocks adoption.
